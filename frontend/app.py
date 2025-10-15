@@ -1291,6 +1291,19 @@ def video_generate(video_image,video_input_prompt,video_model,video_device,video
     
         
 
+        print(f'[video_generate] restarting container_tr ...')
+        logging.info(f'[video_generate] restarting container_tr...')
+        container_tr_restart_response = requests.post(BACKEND_URL, json={
+            "method":"restart",
+            "model":"container_tr"
+        }, timeout=60)
+        print(f'[video_generate] >> container_tr_restart_response {container_tr_restart_response}')
+        logging.info(f'[video_generate] >> container_tr_restart_response {container_tr_restart_response}')
+
+
+
+
+
         print(f'[video_generate] VIDEO_URL ... {VIDEO_URL}')
         logging.info(f'[video_generate] VIDEO_URL ... {VIDEO_URL}')
 
